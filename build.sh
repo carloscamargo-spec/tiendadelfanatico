@@ -7,3 +7,9 @@ curl -fsSL "$SITE_ZIP_URL" -o site.zip
 unzip -q site.zip -d public
 rm site.zip
 ls public
+
+# Instala la aplicación en la ruta existente sin modificar otras secciones.
+unzip -tq anillo.zip
+mkdir -p public/tienda/anillo
+unzip -qo anillo.zip -d public/tienda/anillo
+test -s public/tienda/anillo/index.html
