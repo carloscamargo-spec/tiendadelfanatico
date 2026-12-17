@@ -10,6 +10,15 @@ ls public
 
 # Instala la aplicación en la ruta existente sin modificar otras secciones.
 unzip -tq anillo.zip
-mkdir -p public/tienda/anillo
-unzip -qo anillo.zip -d public/tienda/anillo
-test -s public/tienda/anillo/index.html
+stage=$(mktemp -d)
+trap 'rm -rf "$stage"' EXIT
+unzip -q anillo.zip -d "$stage"
+for file in index.html anillo.js motion.js anillo.css indigo.css; do
+  test -s "$stage/$file"
+done
+# Evita reutilizar los scripts y estilos anteriores en los navegadores.
+version=$(cksum < anillo.zip | cut -d' ' -f1)
+sed -i -E "s/(anillo[.]js|motion[.]js|anillo[.]css|indigo[.]css)/\1?v=$version/g" "$stage/index.html"
+test -d public/tienda
+rm -rf public/tienda/anillo
+mv "$stage" public/tienda/anillo
