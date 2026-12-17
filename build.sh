@@ -18,7 +18,9 @@ for file in index.html anillo.js motion.js anillo.css indigo.css; do
 done
 # Evita reutilizar los scripts y estilos anteriores en los navegadores.
 version=$(cksum < anillo.zip | cut -d' ' -f1)
-sed -i -E "s/(anillo[.]js|motion[.]js|anillo[.]css|indigo[.]css)/\1?v=$version/g" "$stage/index.html"
+sed -i -E "s/(aficion[.]js|anillo[.]js|motion[.]js|anillo[.]css|indigo[.]css)/\1?v=$version/g" "$stage/index.html"
 test -d public/tienda
 rm -rf public/tienda/anillo
 mv "$stage" public/tienda/anillo
+# Destacado de la afición junto al acceso a la app.
+sed -i "s|</body>|<script defer data-shop src=\"/tienda/anillo/aficion.js?v=$version\"></script></body>|" public/tienda/index.html
