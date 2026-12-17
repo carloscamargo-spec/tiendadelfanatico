@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Descarga el paquete del sitio y lo deja en public/ para que Render lo sirva.
 set -euo pipefail
-SITE_ZIP_URL="${SITE_ZIP_URL:-https://d2ol7oe51mr4n9.cloudfront.net/user_34ygNkPVEZdmipO0ppjhovievTB/da7ebc67-0f86-4b90-b27b-4d00f699ead6.zip}"
+SITE_ZIP_URL="${SITE_ZIP_URL:-https://d2ol7oe51mr4n9.cloudfront.net/user_34ygNkPVEZdmipO0ppjhovievTB/919b232e-ad7b-498c-8f42-6735718b2d3c.zip}"
 rm -rf public && mkdir -p public
 curl -fsSL "$SITE_ZIP_URL" -o site.zip
 unzip -q site.zip -d public
