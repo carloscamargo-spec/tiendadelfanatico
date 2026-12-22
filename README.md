@@ -1,3 +1,3 @@
-# La Tienda del Fanático
+# Tienda del Fanático x Wplay.com
 
-Prototipo de Snack & Soda. Render ejecuta `build.sh`, que descarga el sitio y lo publica desde `public/`.
+Clon de la tienda (solo tienda, sin app del anillo ni presentación). Rama `wplay`; la rama `main` es la de Big Bola y no se toca desde aquí.
